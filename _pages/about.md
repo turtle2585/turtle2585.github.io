@@ -1,5 +1,27 @@
 ---
 permalink: /
+title: "Soeun Kim"
+author_profile: true
+redirect_from:
+  - /about/
+  - /about.html
+---
+
+I am a Ph.D. student in Economics at Indiana University studying how industrial policy shapes productivity, economic resilience, and global welfare. My primary research interests lie in international trade and industrial policy, and my work seeks to inform the design of effective, welfare-enhancing policies that contribute to a fairer, more resilient, and more prosperous global economy.
+
+Beyond my research, I am a curious and enthusiastic learner who enjoys exploring new ideas and experiences. I recharge by spending time in nature, meditating, and reading.
+
+
+<!-- I am a Ph.D. student in Economics at Indiana University Bloomington. My research interests are **international trade** and **industrial policy**. My current work uses quantitative general-equilibrium models to study how industrial policy, production linkages, and learning-by-doing shape productivity and welfare.
+
+My working paper, **"Industrial Policy, Learning, and Reallocation: A Quantitative Analysis of the Semiconductor Sector,"** studies how semiconductor tariffs affect domestic production scale, productivity, and real income. -->
+
+[Research](/research/){: .btn .btn--primary} [Teaching](/teaching/){: .btn} [CV (PDF)](/files/Soeun_Kim_CV.pdf){: .btn}
+
+
+
+<!-- ---
+permalink: /
 title: "Academic Pages is a ready-to-fork GitHub Pages template for academic personal websites"
 author_profile: true
 redirect_from: 
@@ -53,4 +75,4 @@ Example: editing a Markdown file for a talk
 
 For more info
 ------
-More info about configuring Academic Pages can be found in [the guide](https://academicpages.github.io/markdown/), the [growing wiki](https://github.com/academicpages/academicpages.github.io/wiki), and you can always [ask a question on GitHub](https://github.com/academicpages/academicpages.github.io/discussions). The [guides for the Minimal Mistakes theme](https://mmistakes.github.io/minimal-mistakes/docs/configuration/) (which this theme was forked from) might also be helpful.
+More info about configuring Academic Pages can be found in [the guide](https://academicpages.github.io/markdown/), the [growing wiki](https://github.com/academicpages/academicpages.github.io/wiki), and you can always [ask a question on GitHub](https://github.com/academicpages/academicpages.github.io/discussions). The [guides for the Minimal Mistakes theme](https://mmistakes.github.io/minimal-mistakes/docs/configuration/) (which this theme was forked from) might also be helpful. -->

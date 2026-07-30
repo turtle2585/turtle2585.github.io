@@ -7,27 +7,40 @@
 # NOTE that only one of the CV options should be selected, the first is for the
 #      Markdown formatted page while the second is generated using JSON.
 
-main:
-  - title: "Publications"
-    url: /publications/
+# Top navigation menu.
+# The site title "Soeun Kim" automatically links to the home page.
 
-  - title: "Talks"
-    url: /talks/    
+main:
+  - title: "Research"
+    url: /research/
 
   - title: "Teaching"
-    url: /teaching/    
-    
-  - title: "Portfolio"
-    url: /portfolio/
-        
-  - title: "Blog Posts"
-    url: /year-archive/
-    
+    url: /teaching/
+
   - title: "CV"
-    url: /cv/
+    url: /files/Soeun_Kim_CV.pdf
     
-  # - title: "CV"
-  #   url: /cv-json/
+# main:
+#   - title: "Publications"
+#     url: /publications/
+
+#   - title: "Talks"
+#     url: /talks/    
+
+#   - title: "Teaching"
+#     url: /teaching/    
     
-  - title: "Guide"
-    url: /markdown/
+#   - title: "Portfolio"
+#     url: /portfolio/
+        
+#   - title: "Blog Posts"
+#     url: /year-archive/
+    
+#   - title: "CV"
+#     url: /cv/
+    
+#   # - title: "CV"
+#   #   url: /cv-json/
+    
+#   - title: "Guide"
+#     url: /markdown/
