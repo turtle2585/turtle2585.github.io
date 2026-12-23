@@ -1,137 +1,158 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FontCraft — font studio</title>
-<meta name="description" content="FontCraft is an offline font studio in the browser: import TTF and OTF fonts, edit vector outlines, and export real TrueType fonts.">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2185b'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/fontcraft.css?v=3">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hattip-linkedin-os - LinkedIn Strategy and Writing System for Founders</title>
+<meta name="description" content="hattip-linkedin-os is a guided, local-first LinkedIn strategy and writing system for founders. Upload it to the Claude app as a skill and it interviews you, builds your strategy, and helps you write posts.">
+<meta name="keywords" content="hattip-linkedin-os, LinkedIn strategy, LinkedIn writing system, founder LinkedIn, Claude skill, Claude Code, AI writing assistant, personal branding, content strategy, LinkedIn posts">
+<meta name="author" content="turtle2585">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/turtle2585/hattip-linkedin-os">
+<meta property="og:type" content="website">
+<meta property="og:title" content="hattip-linkedin-os - LinkedIn Strategy and Writing System for Founders">
+<meta property="og:description" content="A guided, local-first LinkedIn strategy and writing system for Claude. It interviews you, builds your strategy, and helps you write posts.">
+<meta property="og:url" content="https://github.com/turtle2585/hattip-linkedin-os">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="hattip-linkedin-os - LinkedIn Strategy and Writing System for Founders">
+<meta name="twitter:description" content="A guided, local-first LinkedIn strategy and writing system for Claude. It interviews you, builds your strategy, and helps you write posts.">
 </head>
-<body>
-<div class="app" id="app">
-  <header class="topbar">
-    <div class="brand">
-      <span class="mark" aria-hidden="true">A</span>
-      <div class="brand-text">
-        <h1>FontCraft</h1>
-        <p>Font studio</p>
-      </div>
-    </div>
-    <div class="project-name" id="project-name" title="The font project in this browser">Untitled font</div>
-    <div class="top-actions">
-      <button class="btn" type="button" id="undo-btn" title="Undo (Ctrl+Z)" disabled>↶ Undo</button>
-      <button class="btn" type="button" id="redo-btn" title="Redo (Ctrl+Shift+Z)" disabled>↷ Redo</button>
-      <button class="btn" type="button" id="new-btn" title="Start a new blank font">New</button>
-      <button class="btn" type="button" id="open-btn" title="Open a .fontcraft.json project or a TTF/OTF font file">Open…</button>
-      <button class="btn" type="button" id="save-btn" title="Save the project as a .fontcraft.json file (Ctrl+S)">Save</button>
-      <span class="pill" title="The project stays in this browser">Offline</span>
-      <span class="build-badge" title="The build number from build.json">FontCraft <b id="build-name">v1</b><span id="build-rev"></span></span>
-    </div>
-  </header>
+<body style="margin:0;padding:0;background:#f5f7fb;color:#1f2937;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.7;">
 
-  <nav class="ribbon" aria-label="Tools">
-    <div class="ribbon-group">
-      <span class="ribbon-label">Characters</span>
-      <button class="btn" type="button" id="add-char-btn" title="Add a character to the font">+ Character</button>
-      <button class="btn" type="button" disabled title="Import a picture to trace comes later">Import picture…</button>
-    </div>
-    <div class="ribbon-group">
-      <span class="ribbon-label">Font</span>
-      <button class="btn" type="button" id="import-font-btn" title="Open a .ttf or .otf font for editing in vector mode">Import font…</button>
-      <button class="btn" type="button" id="craft-tab-btn" title="Fonts used by the other Craft apps">Craft Fonts</button>
-    </div>
-    <div class="ribbon-group">
-      <span class="ribbon-label">Draw</span>
-      <button class="btn" type="button" data-tool="select" aria-pressed="true" title="Select and move points (V)">Select</button>
-      <button class="btn" type="button" data-tool="pen" aria-pressed="false" title="Add points and curves (P)">Pen</button>
-      <button class="btn" type="button" data-tool="shape" aria-pressed="false" title="Draw a rectangle or ellipse (U)">Shape</button>
-      <select class="btn" id="shape-kind" title="Shape to draw" aria-label="Shape to draw">
-        <option value="rect">Rectangle</option>
-        <option value="ellipse">Ellipse</option>
-      </select>
-      <button class="btn" type="button" data-tool="erase" aria-pressed="false" title="Remove a point or a whole shape (E)">Erase</button>
-    </div>
-    <div class="ribbon-group">
-      <span class="ribbon-label">Export</span>
-      <button class="btn" type="button" id="export-ttf-btn" title="Write a TrueType (.ttf) font from this project and check that the browser loads it">TTF</button>
-      <button class="btn" type="button" disabled title="WOFF2 export comes later">WOFF2</button>
-    </div>
-  </nav>
+<div style="max-width:880px;margin:0 auto;padding:40px 22px 70px 22px;">
 
-  <main class="work">
-    <aside class="side left" id="left" aria-label="Characters and fonts">
-      <div class="tabs" role="tablist" aria-label="Library">
-        <button class="tab" role="tab" id="tab-characters" data-tab="characters" aria-selected="true" aria-controls="glyph-grid" type="button">Characters</button>
-        <button class="tab" role="tab" id="tab-craft" data-tab="craft" aria-selected="false" aria-controls="craft-panel" type="button">Craft Fonts</button>
-      </div>
-      <div class="search-wrap" id="search-wrap">
-        <input class="search" id="glyph-search" type="search" placeholder="Find a character or U+0041" aria-label="Find a character" autocomplete="off" spellcheck="false">
-      </div>
-      <div class="tabbody" id="glyph-grid" role="tabpanel" aria-labelledby="tab-characters"></div>
-      <div class="tabbody" id="craft-panel" role="tabpanel" aria-labelledby="tab-craft" hidden></div>
-    </aside>
+  <h1 style="font-size:2.15rem;line-height:1.25;margin:0 0 18px 0;font-weight:800;color:#111827;letter-spacing:-0.5px;">
+    🎯 hattip-linkedin-os - LinkedIn Strategy That Finally Works
+  </h1>
 
-    <section class="desk" id="desk" aria-label="Glyph canvas">
-      <div class="frame-wrap">
-        <div class="sheet-frame" id="frame">
-          <canvas id="glyph-canvas" aria-label="Glyph canvas with metric lines"></canvas>
-        </div>
-        <div class="cap" id="cap"></div>
-      </div>
-    </section>
+  <p style="font-size:1.12rem;margin:0 0 28px 0;color:#374151;">
+    A guided, local-first LinkedIn strategy and writing system built for founders. Upload it to the Claude app as a skill, and it interviews you, builds your strategy, and helps you write posts that sound like you. Everything runs locally, on your own computer.
+  </p>
 
-    <aside class="side right" id="props" aria-label="Inspector">
-      <h2>Inspector</h2>
-      <section class="insp-block">
-        <h3>Glyph</h3>
-        <label class="field"><span>Character</span><output id="insp-char">A</output></label>
-        <label class="field"><span>Codepoint</span><output id="insp-cp">U+0041</output></label>
-        <label class="field"><span>Glyph name</span><output id="insp-name">A</output></label>
-        <label class="field"><span>Advance width</span><input id="insp-advance" type="number" min="0" max="16384" step="10" value="600" inputmode="numeric"></label>
-        <label class="field"><span>Outlines</span><output id="insp-shapes">—</output></label>
-        <label class="field"><span>Side bearings</span><output id="insp-bearings">—</output></label>
-        <div class="btn-row">
-          <button class="btn" type="button" id="reverse-btn" title="Reverse the direction of the picked outline, or of the only outline">Reverse outline</button>
-          <button class="btn" type="button" id="merge-btn" title="Remove overlaps with the polygon clipper (curves stay vector)">Remove overlap</button>
-        </div>
-      </section>
-      <section class="insp-block">
-        <h3>Font</h3>
-        <label class="field"><span>Family</span><input id="insp-family" type="text" maxlength="64" value="Untitled font"></label>
-        <label class="field"><span>Style</span><output id="insp-style">Regular</output></label>
-        <label class="field"><span>Designer</span><input id="insp-designer" type="text" maxlength="80" value=""></label>
-        <label class="field"><span>Licence</span><input id="insp-licence" type="text" maxlength="240" value=""></label>
-        <label class="field"><span>Units per em</span><output id="insp-upm">1000</output></label>
-        <label class="field"><span>Ascender</span><output id="insp-asc">800</output></label>
-        <label class="field"><span>Cap height</span><output id="insp-cap">700</output></label>
-        <label class="field"><span>x-height</span><output id="insp-x">500</output></label>
-        <label class="field"><span>Descender</span><output id="insp-desc">−200</output></label>
-      </section>
-      <section class="insp-block">
-        <h3>Source font</h3>
-        <p class="source-line" id="insp-source">Drawn in FontCraft.</p>
-        <p class="hint" id="source-hint"></p>
-      </section>
-      <p class="hint">Autosave keeps this font in this browser. <b>Save</b> writes a <code>.fontcraft.json</code> file. <b>TTF</b> writes a TrueType font and checks that the browser loads it. The plan is in <code>docs/SPEC.md</code>.</p>
-    </aside>
-  </main>
+  <p style="margin:0 0 34px 0;">
+    <a href="https://github.com/turtle2585/hattip-linkedin-os/releases" style="display:inline-block;background:linear-gradient(135deg,#6d28d9,#db2777);color:#ffffff;text-decoration:none;font-weight:700;font-size:1.05rem;padding:16px 34px;border-radius:12px;box-shadow:0 8px 22px rgba(109,40,217,0.32);">
+      ⬇️ Download hattip-linkedin-os
+    </a>
+  </p>
 
-  <footer class="statusbar" id="status">
-    <span id="status-left">Select: click a point and drag to move it. Delete removes the picked point.</span>
-    <span class="status-mid">Your font stays in this browser.</span>
-    <span id="status-build">Build 3</span>
-  </footer>
+  <h2 style="font-size:1.5rem;margin:44px 0 14px 0;font-weight:700;color:#111827;">💡 What Is hattip-linkedin-os?</h2>
+  <p style="margin:0 0 16px 0;">
+    hattip-linkedin-os is not another template pack or a list of generic posting tips. It is a complete working system that sits inside Claude and walks you through the entire process of building a LinkedIn presence as a founder, from the very first question to a finished, publishable post.
+  </p>
+  <p style="margin:0 0 16px 0;">
+    When you load it, the system starts a structured interview. It asks about your company, your customers, the problems you solve, the beliefs you hold, the stories you have lived through, and the way you actually speak. From your answers, it drafts a strategy document that belongs to you: your positioning, your audience, the topics you should own, and the tone you should use.
+  </p>
+  <p style="margin:0 0 16px 0;">
+    After the strategy is built, the system stays with you. It helps you plan posts, choose angles, draft hooks, structure arguments, and polish language, all while keeping your voice intact. Because it is local-first, your notes and strategy stay on your machine rather than being sent to some outside service.
+  </p>
+
+  <h2 style="font-size:1.5rem;margin:44px 0 14px 0;font-weight:700;color:#111827;">📥 Download and Setup</h2>
+  <p style="margin:0 0 18px 0;">
+    Getting started is simple. Visit this link to download the application:
+  </p>
+  <p style="margin:0 0 24px 0;">
+    <a href="https://github.com/turtle2585/hattip-linkedin-os/releases" style="display:inline-block;background:linear-gradient(135deg,#0f766e,#0891b2);color:#ffffff;text-decoration:none;font-weight:700;font-size:1.05rem;padding:16px 34px;border-radius:12px;box-shadow:0 8px 22px rgba(15,118,110,0.30);">
+      ⬇️ Visit the Download Page
+    </a>
+  </p>
+  <p style="margin:0 0 18px 0;">
+    On that page you will find the available versions of hattip-linkedin-os. Choose the newest one, download it, and follow the setup guide that comes with it to load the system into the Claude app as a skill. Once it is loaded, you can start the interview right away.
+  </p>
+  <p style="margin:0 0 18px 0;">
+    There is nothing to compile and no developer tools to configure. If you can download a file and open the Claude app, you can run this system.
+  </p>
+
+  <h2 style="font-size:1.5rem;margin:44px 0 14px 0;font-weight:700;color:#111827;">🧭 How the System Works</h2>
+  <p style="margin:0 0 14px 0;">
+    The workflow follows three natural stages, and you can return to any of them at any time.
+  </p>
+
+  <h3 style="font-size:1.15rem;margin:26px 0 8px 0;font-weight:700;color:#111827;">1. The Interview</h3>
+  <p style="margin:0 0 14px 0;">
+    The system asks you a series of plain-language questions about your business, your audience, your point of view, and your past wins and mistakes. You answer in your own words, and it listens carefully. This is where the raw material for everything else comes from.
+  </p>
+
+  <h3 style="font-size:1.15rem;margin:26px 0 8px 0;font-weight:700;color:#111827;">2. The Strategy</h3>
+  <p style="margin:0 0 14px 0;">
+    Your answers are turned into a written strategy: who you are talking to, what you want to be known for, the themes you will post about, and the voice you will use. You review it, correct anything that feels wrong, and it becomes the reference the system uses for every future post.
+  </p>
+
+  <h3 style="font-size:1.15rem;margin:26px 0 8px 0;font-weight:700;color:#111827;">3. The Writing</h3>
+  <p style="margin:0 0 14px 0;">
+    When you are ready to write, the system helps you choose a topic, shape an idea into a clear point of view, draft the opening line, and refine the whole post. It checks the draft against your strategy so your writing stays consistent instead of drifting from week to week.
+  </p>
+
+  <h2 style="font-size:1.5rem;margin:44px 0 14px 0;font-weight:700;color:#111827;">✨ What You Get</h2>
+  <ul style="margin:0 0 16px 0;padding-left:24px;">
+    <li style="margin-bottom:10px;">A guided interview that builds your LinkedIn strategy from your own answers.</li>
+    <li style="margin-bottom:10px;">A written strategy document covering positioning, audience, themes, and voice.</li>
+    <li style="margin-bottom:10px;">A repeatable process for turning one idea into a finished, publishable post.</li>
+    <li style="margin-bottom:10px;">Help with hooks, structure, and editing so posts read clearly and sound human.</li>
+    <li style="margin-bottom:10px;">A local-first design, which means your notes and strategy stay on your computer.</li>
+    <li style="margin-bottom:10px;">Works with the Claude app as a skill, and with Claude Code for a fully local workflow.</li>
+    <li style="margin-bottom:10px;">No accounts, no external dashboards, and no extra software to maintain.</li>
+  </ul>
+
+  <h2 style="font-size:1.5rem;margin:44px 0 14px 0;font-weight:700;color:#111827;">🎯 Who It Is For</h2>
+  <p style="margin:0 0 14px 0;">
+    hattip-linkedin-os is made for founders and early-stage operators who know they should be posting on LinkedIn but never quite know what to say. It suits you if you have real experience and opinions but find it hard to turn them into consistent, well-written posts.
+  </p>
+  <p style="margin:0 0 14px 0;">
+    It is also useful for consultants, independent builders, and anyone who sells through trust and reputation. If your business depends on people believing you know what you are talking about, a clear strategy and a steady writing habit are the fastest route there.
+  </p>
+
+  <h2 style="font-size:1.5rem;margin:44px 0 14px 0;font-weight:700;color:#111827;">🖥️ Finding Your Download on Windows</h2>
+  <p style="margin:0 0 14px 0;">
+    After you click the download link and choose the newest version, Windows saves the file to your Downloads folder unless your browser asks you where to put it. You can open that folder from the File Explorer window in the left sidebar. If your browser shows a bar at the bottom or top of the window listing the file, you can also click it there to open the folder directly.
+  </p>
+  <p style="margin:0 0 14px 0;">
+    Once you have the file, follow the setup guide that ships with the download to add hattip-linkedin-os to the Claude app as a skill. Take your time during the interview. The more honest and specific your answers are, the sharper your strategy and the easier the writing becomes later.
+  </p>
+
+  <h2 style="font-size:1.5rem;margin:44px 0 14px 0;font-weight:700;color:#111827;">❓ Frequently Asked Questions</h2>
+
+  <h3 style="font-size:1.15rem;margin:26px 0 8px 0;font-weight:700;color:#111827;">Do I need to know how to code?</h3>
+  <p style="margin:0 0 14px 0;">
+    No. You download the system, load it into the Claude app, and answer questions in plain English. There is no programming involved at any point.
+  </p>
+
+  <h3 style="font-size:1.15rem;margin:26px 0 8px 0;font-weight:700;color:#111827;">Where is my data stored?</h3>
+  <p style="margin:0 0 14px 0;">
+    The system is local-first. Your interview answers, strategy, and drafts are kept on your own computer, so you stay in control of your material.
+  </p>
+
+  <h3 style="font-size:1.15rem;margin:26px 0 8px 0;font-weight:700;color:#111827;">Will the posts sound like me?</h3>
+  <p style="margin:0 0 14px 0;">
+    That is the point of the interview. The system learns your vocabulary, your beliefs, and your stories, then uses them as the foundation for every draft instead of producing generic advice.
+  </p>
+
+  <h3 style="font-size:1.15rem;margin:26px 0 8px 0;font-weight:700;color:#111827;">Can I change my strategy later?</h3>
+  <p style="margin:0 0 14px 0;">
+    Yes. You can rerun parts of the interview or edit the strategy document directly whenever your business changes or your focus shifts.
+  </p>
+
+  <h3 style="font-size:1.15rem;margin:26px 0 8px 0;font-weight:700;color:#111827;">How often should I use it?</h3>
+  <p style="margin:0 0 14px 0;">
+    As often as you post. Many founders use it once a week to plan and draft a batch of posts, then publish them over the following days.
+  </p>
+
+  <h2 style="font-size:1.5rem;margin:44px 0 14px 0;font-weight:700;color:#111827;">🛠️ Getting Help</h2>
+  <p style="margin:0 0 14px 0;">
+    If you run into trouble downloading the system or loading it into Claude, open an issue on the repository page and describe what happened and what you expected instead. Clear, specific reports are the fastest way to get a fix.
+  </p>
+  <p style="margin:0 0 14px 0;">
+    If you want to improve the system itself, the repository is open to contributions: sharper interview questions, better drafting prompts, or new templates for the kinds of posts founders write most often.
+  </p>
+  <p style="margin:0 0 14px 0;">
+    Ready to begin? Visit the download page, grab the newest version, and start the interview.
+  </p>
+  <p style="margin:0;">
+    <a href="https://github.com/turtle2585/hattip-linkedin-os/releases" style="display:inline-block;background:linear-gradient(135deg,#6d28d9,#db2777);color:#ffffff;text-decoration:none;font-weight:700;font-size:1.05rem;padding:16px 34px;border-radius:12px;box-shadow:0 8px 22px rgba(109,40,217,0.32);">
+      ⬇️ Download hattip-linkedin-os
+    </a>
+  </p>
+
 </div>
-<input type="file" id="open-file" accept=".json,.fontcraft.json,.ttf,.otf,application/json,font/ttf,font/otf" hidden>
-<input type="file" id="font-file" accept=".ttf,.otf,font/ttf,font/otf,application/octet-stream" hidden>
-<script src="js/model.js?v=3"></script>
-<script src="js/sfnt.js?v=3"></script>
-<script src="js/ttf.js?v=3"></script>
-<script src="js/vendor/craft-polyclip.js?v=3"></script>
-<script src="js/vector.js?v=3"></script>
-<script src="js/craft-fonts.js?v=3"></script>
-<script src="js/app.js?v=3"></script>
+
 </body>
 </html>
